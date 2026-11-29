@@ -223,6 +223,30 @@
               "name": "정관컨설팅 info 보",
               "url": "https://yangji-madang.github.io/SLGFC/consult/aol_info.html",
               "type": "view"
+            },
+            {
+              "id": "xlu4p1dj",
+              "name": "고용지원제도 상세",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info.html",
+              "type": "view"
+            },
+            {
+              "id": "x30mk4q1",
+              "name": "고용지원제도 요약",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
+              "type": "view"
+            },
+            {
+              "id": "x2if1glh",
+              "name": "고용지원제도 인포",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
+              "type": "view"
+            },
+            {
+              "id": "xrbdwmc3",
+              "name": "고용지원제도 인포관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1_admin.html",
+              "type": "admin"
             }
           ]
         },
