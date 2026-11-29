@@ -223,11 +223,15 @@
               "name": "정관컨설팅 info 보",
               "url": "https://yangji-madang.github.io/SLGFC/consult/aol_info.html",
               "type": "view"
-            },
+            }
+          ]
+        },
+        {
+          "links": [
             {
               "id": "xlu4p1dj",
-              "name": "고용지원제도 상세",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport.html",
+              "name": "고용지원제도 종합",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info.html",
               "type": "view"
             },
             {
