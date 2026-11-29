@@ -230,6 +230,36 @@
           ]
         },
         {
+          "divider": true,
+          "links": []
+        },
+        {
+          "links": [
+            {
+              "id": "x61zxw3m",
+              "name": "정부지원정책 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_admin.html",
+              "type": "admin"
+            },
+            {
+              "id": "xqosd1pr",
+              "name": "정부지원정책 보기",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
+              "type": "view"
+            },
+            {
+              "id": "xxc2ookz",
+              "name": "정부지원정책 내회사찾기",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_match.html",
+              "type": "view"
+            }
+          ]
+        },
+        {
+          "divider": true,
+          "links": []
+        },
+        {
           "links": [
             {
               "id": "xlu4p1dj",
@@ -269,6 +299,26 @@
               "id": "xmqh5jai",
               "name": "고용지원제도 요약 관리",
               "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_admin.html",
+              "type": "admin"
+            }
+          ]
+        },
+        {
+          "divider": true,
+          "links": []
+        },
+        {
+          "links": [
+            {
+              "id": "xrzuosbw",
+              "name": "고용유지지원금 보기",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
+              "type": "view"
+            },
+            {
+              "id": "x4w1kvx2",
+              "name": "고용유지지원금 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph_admin.html",
               "type": "admin"
             }
           ]
@@ -389,47 +439,6 @@
               "id": "xu7dvetb",
               "name": "시중은행금리표",
               "url": "https://yangji-madang.github.io/SLGFC/Savings_Rates.html",
-              "type": "admin"
-            }
-          ]
-        },
-        {
-          "links": []
-        },
-        {
-          "divider": true,
-          "links": []
-        },
-        {
-          "links": [
-            {
-              "id": "x61zxw3m",
-              "name": "정부지원정책 관리",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_admin.html",
-              "type": "admin"
-            },
-            {
-              "id": "xqosd1pr",
-              "name": "정부지원정책 보기",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
-              "type": "view"
-            },
-            {
-              "id": "xxc2ookz",
-              "name": "정보지원정책 내회사찾기",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_match.html",
-              "type": "view"
-            },
-            {
-              "id": "xrzuosbw",
-              "name": "고용유지지원금 보기",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
-              "type": "view"
-            },
-            {
-              "id": "x4w1kvx2",
-              "name": "고용유지지원금 관리",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph_admin.html",
               "type": "admin"
             }
           ]
