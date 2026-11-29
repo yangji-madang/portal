@@ -248,7 +248,11 @@
               "name": "고용지원제도 인포",
               "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
               "type": "view"
-            },
+            }
+          ]
+        },
+        {
+          "links": [
             {
               "id": "xxpgypss",
               "name": "고용지원제도 상세 관리",
@@ -256,15 +260,15 @@
               "type": "admin"
             },
             {
-              "id": "xmqh5jai",
-              "name": "고용지원제도 요약 관리",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_admin.html",
-              "type": "admin"
-            },
-            {
               "id": "xrbdwmc3",
               "name": "고용지원제도 인포 관리",
               "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1_admin.html",
+              "type": "admin"
+            },
+            {
+              "id": "xmqh5jai",
+              "name": "고용지원제도 요약 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_admin.html",
               "type": "admin"
             }
           ]
