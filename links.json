@@ -555,6 +555,18 @@
               "name": "오픈소스 백엔드 플랫폼",
               "url": "https://supabase.com/",
               "type": "view"
+            },
+            {
+              "id": "x4yqa9al",
+              "name": "샘플-송년회 장소날짜투표",
+              "url": "https://yangji-madang.github.io/SLGFC/Team3_2026end_admin.html",
+              "type": "admin"
+            },
+            {
+              "id": "x0zate4d",
+              "name": "샘플-송년회 장소날짜투표",
+              "url": "https://yangji-madang.github.io/SLGFC/Team3_2026end.html",
+              "type": "view"
             }
           ]
         }
