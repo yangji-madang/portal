@@ -230,6 +230,22 @@
           ]
         },
         {
+          "links": [
+            {
+              "id": "x135k84e",
+              "name": "경정청구 리플릿 보기",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/tax_refund.html",
+              "type": "view"
+            },
+            {
+              "id": "xwj3y3ky",
+              "name": "경정청구 리플릿 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/tax_refund_admin.html",
+              "type": "admin"
+            }
+          ]
+        },
+        {
           "divider": true,
           "links": []
         },
