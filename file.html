@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파일 공유</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#ffffff; --ink:#1f2937; --sub:#5b6472; --line:#d9dee7; --accent:#1d4ed8; --accent-bg:#e8f0ff; --grp:#e9eef8;
+          --ff:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; --fs:13px; --fc:#1f2937; --fw:700; --fd:none; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo","Pretendard",sans-serif; font-size:12.5px; line-height:1.4; }
+  .wrap { max-width:1100px; margin:0 auto; padding:8px 10px 24px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  h1 { margin:0; font-size:18px; letter-spacing:.5px; }
+  .manage { font-size:10.5px; color:var(--sub); text-decoration:none; border:1px solid var(--line); padding:2px 6px; border-radius:6px; background:var(--card); line-height:1.3; }
+  .manage:hover { color:var(--accent); border-color:var(--accent); }
+  .tools { position:sticky; top:0; z-index:5; background:var(--bg); padding:4px 0 6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  select, input, button { font:inherit; font-size:12px; line-height:1.3; padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); min-width:0; }
+  select { max-width:150px; }
+  input { flex:1 1 150px; }
+  input:focus, select:focus { outline:2px solid #bfd0fb; border-color:var(--accent); }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .sorts { display:flex; gap:3px; align-items:center; }
+  .sorts .lb { font-size:10.5px; color:var(--sub); }
+  .cnt { font-size:11px; color:var(--sub); margin:0 2px 4px; }
+  .main { display:grid; grid-template-columns:170px 1fr; gap:8px; align-items:start; }
+  .tree { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:4px; position:sticky; top:44px; max-height:calc(100vh - 56px); overflow:auto; }
+  .tn { display:flex; justify-content:space-between; gap:4px; padding:2px 6px; border-radius:5px; cursor:pointer; font-size:12px; }
+  .tn:hover { background:#f0f3f9; }
+  .tn.on { background:var(--accent-bg); color:var(--accent); font-weight:700; }
+  .tn .n { color:var(--sub); font-size:10.5px; flex:none; }
+  .tn.sub { margin-left:14px; font-size:11.5px; }
+  .listbox { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .grp { background:var(--grp); font-weight:700; font-size:11.5px; padding:2px 8px; color:#1e3a8a; border-bottom:1px solid var(--line); }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; padding:2px 8px; border-bottom:1px solid #edf0f5; min-height:24px; }
+  .row:last-child { border-bottom:0; }
+  .row:hover { background:#f6f9ff; }
+  .ext { flex:none; width:40px; text-align:center; font-size:10px; font-weight:700; color:#fff; border-radius:3px; padding:1px 0; line-height:1.3; overflow:hidden; text-overflow:clip; }
+  .ttl { flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ttl a { font-family:var(--ff); font-size:var(--fs); color:var(--fc); font-weight:var(--fw); text-decoration:var(--fd); }
+  .ttl a:hover { color:var(--accent); text-decoration:underline; }
+  .meta { flex:0 1 46%; display:flex; align-items:center; gap:8px; min-width:0; }
+  .tags { flex:1 1 auto; display:flex; flex-wrap:wrap; gap:2px 6px; min-width:0; }
+  .tag { color:var(--accent); font-size:11px; cursor:pointer; }
+  .tag:hover { text-decoration:underline; }
+  .path { flex:none; width:150px; text-align:right; color:var(--sub); font-size:10.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .empty { color:var(--sub); padding:12px; text-align:center; }
+  .copy { text-align:right; font-size:10.5px; color:var(--sub); margin-top:10px; white-space:pre; }
+  .printinfo { display:none; font-size:11px; margin-bottom:4px; }
+  @media (max-width:700px) {
+    .wrap { padding-left:4px; padding-right:4px; }
+    .main { display:block; }
+    .tree { display:none; }
+    select { flex:1 1 40%; max-width:none; }
+    .ttl { flex:1 1 calc(100% - 50px); white-space:normal; }
+    .meta { flex:1 1 100%; padding-left:48px; }
+    .path { width:auto; max-width:45%; text-align:right; margin-left:auto; }
+  }
+  @media print {
+    body { background:#fff; font-size:11px; }
+    .wrap { max-width:none; padding:0; }
+    .tools, .tree, .manage { display:none !important; }
+    .printinfo { display:block; }
+    .main { display:block; }
+    .listbox { border:0; }
+    .row { break-inside:avoid; }
+    .ttl { white-space:normal; }
+    .ttl a { color:#000; text-decoration:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>파일 공유</h1>
+    <a class="manage" href="file_admin.html">관리</a>
+  </header>
+  <div class="tools">
+    <select id="selCat" title="대분류"></select>
+    <select id="selSub" title="중분류"></select>
+    <input id="q" type="search" placeholder="파일명 · #해시태그 검색 (공백으로 여러 단어)" autocomplete="off">
+    <button id="btnClear" type="button" title="검색 초기화">초기화</button>
+    <span class="sorts">
+      <span class="lb">정렬</span>
+      <button id="sDef" type="button">분류순</button>
+      <button id="sName" type="button">파일명</button>
+      <button id="sExt" type="button">확장자</button>
+    </span>
+    <button id="btnPrint" type="button" title="인쇄">인쇄</button>
+  </div>
+  <div class="cnt" id="cnt"></div>
+  <div class="printinfo" id="printinfo"></div>
+  <div class="main">
+    <nav class="tree" id="tree" aria-label="폴더"></nav>
+    <main class="listbox" id="list"><div class="empty">불러오는 중...</div></main>
+  </div>
+  <div class="copy" id="copy"></div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var FONTS = {
+    '맑은 고딕': '"Malgun Gothic","Apple SD Gothic Neo",sans-serif',
+    '돋움': 'Dotum,"Apple SD Gothic Neo",sans-serif',
+    '굴림': 'Gulim,"Apple SD Gothic Neo",sans-serif',
+    '바탕': 'Batang,"Apple Myungjo",serif',
+    '궁서': 'Gungsuh,serif',
+    '나눔고딕': '"Nanum Gothic","Malgun Gothic",sans-serif',
+    'Arial': 'Arial,"Malgun Gothic",sans-serif'
+  };
+  var COLORS = { pdf:'#c62828', doc:'#1d4ed8', docx:'#1d4ed8', hwp:'#0f766e', hwpx:'#0f766e', xls:'#15803d', xlsx:'#15803d', xlsm:'#15803d', csv:'#15803d',
+    ppt:'#c2410c', pptx:'#c2410c', jpg:'#7c3aed', jpeg:'#7c3aed', png:'#7c3aed', gif:'#7c3aed', bmp:'#7c3aed', webp:'#7c3aed', svg:'#7c3aed',
+    zip:'#6b7280', '7z':'#6b7280', rar:'#6b7280', alz:'#6b7280', egg:'#6b7280', mp4:'#be185d', mov:'#be185d', avi:'#be185d', mp3:'#be185d', wav:'#be185d',
+    txt:'#475569', md:'#475569', html:'#0369a1', htm:'#0369a1' };
+  var D = { settings: {}, categories: [], items: [] };
+  var S = { cat: '', sub: '', q: '', sort: 'def', dir: 1 };
+  var coll = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator('ko', { numeric: true, sensitivity: 'base' }) : { compare: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
+
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '#'; }
+  function extOf(it) {
+    var m = /\.([A-Za-z0-9]{1,5})\s*$/.exec(String(it.title || '').trim());
+    if (!m) { try { m = /\.([A-Za-z0-9]{1,5})$/.exec(new URL(it.url).pathname); } catch (e) { m = null; } }
+    return m ? m[1].toLowerCase() : '';
+  }
+  function catOf(id) { for (var i = 0; i < D.categories.length; i++) if (D.categories[i].id === id) return D.categories[i]; return null; }
+  function subOf(c, id) { if (!c) return null; for (var i = 0; i < c.subs.length; i++) if (c.subs[i].id === id) return c.subs[i]; return null; }
+  function pathOf(it) {
+    var c = catOf(it.cat), s = subOf(c, it.sub);
+    if (!c) return '미분류';
+    return c.name + (s ? ' › ' + s.name : '');
+  }
+  function order(it) {
+    var ci = -1, si = -1, i;
+    for (i = 0; i < D.categories.length; i++) if (D.categories[i].id === it.cat) { ci = i; break; }
+    if (ci >= 0) { var subs = D.categories[ci].subs; for (i = 0; i < subs.length; i++) if (subs[i].id === it.sub) { si = i; break; } }
+    return [ci < 0 ? 9999 : ci, si < 0 ? 9999 : si];
+  }
+
+  function applySettings() {
+    var s = D.settings || {}, r = document.documentElement.style;
+    r.setProperty('--ff', FONTS[s.font] || FONTS['맑은 고딕']);
+    r.setProperty('--fs', (Number(s.size) > 0 ? Number(s.size) : 13) + 'px');
+    r.setProperty('--fc', /^#[0-9a-fA-F]{6}$/.test(s.color || '') ? s.color : '#1f2937');
+    r.setProperty('--fw', s.bold === false ? '400' : '700');
+    r.setProperty('--fd', s.underline ? 'underline' : 'none');
+  }
+
+  function filtered() {
+    var terms = S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return D.items.filter(function (it) {
+      if (S.cat && it.cat !== S.cat) return false;
+      if (S.sub && it.sub !== S.sub) return false;
+      var title = String(it.title || '').toLowerCase(), tags = (it.tags || []).map(function (t) { return String(t).toLowerCase(); });
+      return terms.every(function (t) {
+        if (t.charAt(0) === '#') {
+          var k = t.replace(/^#+/, '');
+          return !k || tags.some(function (g) { return g.indexOf(k) >= 0; });
+        }
+        return title.indexOf(t) >= 0 || tags.some(function (g) { return g.indexOf(t) >= 0; });
+      });
+    });
+  }
+  function sorted(items) {
+    var arr = items.map(function (it, i) { return { it: it, i: D.items.indexOf(it), o: order(it) }; });
+    arr.sort(function (a, b) {
+      var r = 0;
+      if (S.sort === 'name') r = coll.compare(a.it.title, b.it.title);
+      else if (S.sort === 'ext') {
+        var ea = extOf(a.it), eb = extOf(b.it);
+        if (!ea && eb) return 1;
+        if (ea && !eb) return -1;
+        r = coll.compare(ea, eb) || coll.compare(a.it.title, b.it.title);
+      } else {
+        r = (a.o[0] - b.o[0]) || (a.o[1] - b.o[1]) || (a.i - b.i);
+        return r;
+      }
+      return r * S.dir;
+    });
+    return arr.map(function (x) { return x.it; });
+  }
+
+  function rowEl(it) {
+    var r = el('div', 'row'), e = extOf(it);
+    var b = el('span', 'ext', e ? e.toUpperCase() : '—');
+    b.style.background = COLORS[e] || '#64748b';
+    r.appendChild(b);
+    var t = el('div', 'ttl'), a = el('a', null, it.title);
+    a.href = safeUrl(it.url); a.target = '_blank'; a.rel = 'noopener'; a.title = it.title;
+    t.appendChild(a); r.appendChild(t);
+    var m = el('div', 'meta'), g = el('div', 'tags');
+    (it.tags || []).forEach(function (tag) {
+      var s = el('span', 'tag', '#' + tag);
+      s.title = '#' + tag + ' 검색';
+      s.onclick = function () { S.q = '#' + tag; $('q').value = S.q; render(); };
+      g.appendChild(s);
+    });
+    m.appendChild(g); m.appendChild(el('div', 'path', pathOf(it)));
+    r.appendChild(m);
+    return r;
+  }
+
+  function sortLabel() {
+    return S.sort === 'name' ? '파일명 ' + (S.dir > 0 ? '오름차순' : '내림차순') : S.sort === 'ext' ? '확장자 ' + (S.dir > 0 ? '오름차순' : '내림차순') : '분류순';
+  }
+  function renderList() {
+    var items = sorted(filtered()), box = $('list');
+    box.innerHTML = '';
+    $('cnt').textContent = items.length + '건' + (items.length !== D.items.length ? ' / 전체 ' + D.items.length + '건' : '');
+    var c = catOf(S.cat), s = subOf(c, S.sub);
+    $('printinfo').textContent = '조건 — 대분류: ' + (c ? c.name : '전체') + ' / 중분류: ' + (s ? s.name : '전체') + ' / 검색어: ' + (S.q.trim() || '없음') + ' / 정렬: ' + sortLabel() + ' / ' + items.length + '건';
+    if (!items.length) { box.appendChild(el('div', 'empty', D.items.length ? '조건에 맞는 파일이 없습니다.' : '등록된 파일이 없습니다. 관리 화면에서 등록해 주세요.')); return; }
+    var useGrp = S.sort === 'def' && !(S.cat && S.sub), last = null, frag = document.createDocumentFragment();
+    items.forEach(function (it) {
+      if (useGrp) {
+        var k = it.cat + '|' + it.sub;
+        if (k !== last) { last = k; frag.appendChild(el('div', 'grp', pathOf(it))); }
+      }
+      frag.appendChild(rowEl(it));
+    });
+    box.appendChild(frag);
+  }
+
+  function count(cat, sub) {
+    return D.items.filter(function (it) { return (!cat || it.cat === cat) && (!sub || it.sub === sub); }).length;
+  }
+  function node(txt, n, on, cls, fn) {
+    var d = el('div', 'tn' + (cls ? ' ' + cls : '') + (on ? ' on' : ''));
+    d.appendChild(el('span', null, txt)); d.appendChild(el('span', 'n', String(n)));
+    d.onclick = fn; return d;
+  }
+  function renderTree() {
+    var t = $('tree'); t.innerHTML = '';
+    t.appendChild(node('📁 전체', D.items.length, !S.cat, '', function () { S.cat = ''; S.sub = ''; render(); }));
+    D.categories.forEach(function (c) {
+      t.appendChild(node((S.cat === c.id ? '📂 ' : '📁 ') + c.name, count(c.id), S.cat === c.id && !S.sub, '', function () { S.cat = c.id; S.sub = ''; render(); }));
+      if (S.cat === c.id) c.subs.forEach(function (s) {
+        t.appendChild(node('└ ' + s.name, count(c.id, s.id), S.sub === s.id, 'sub', function () { S.sub = s.id; render(); }));
+      });
+    });
+  }
+  function opt(v, t, sel) { var o = el('option', null, t); o.value = v; if (sel) o.selected = true; return o; }
+  function renderSelects() {
+    var sc = $('selCat'), ss = $('selSub');
+    sc.innerHTML = ''; ss.innerHTML = '';
+    sc.appendChild(opt('', '대분류 전체', !S.cat));
+    D.categories.forEach(function (c) { sc.appendChild(opt(c.id, c.name, S.cat === c.id)); });
+    ss.appendChild(opt('', '중분류 전체', !S.sub));
+    var c = catOf(S.cat);
+    if (c) c.subs.forEach(function (s) { ss.appendChild(opt(s.id, s.name, S.sub === s.id)); });
+    ss.disabled = !c;
+  }
+  function renderSortBtns() {
+    $('sDef').className = S.sort === 'def' ? 'on' : '';
+    $('sName').className = S.sort === 'name' ? 'on' : '';
+    $('sExt').className = S.sort === 'ext' ? 'on' : '';
+    $('sName').textContent = '파일명' + (S.sort === 'name' ? (S.dir > 0 ? ' ▲' : ' ▼') : '');
+    $('sExt').textContent = '확장자' + (S.sort === 'ext' ? (S.dir > 0 ? ' ▲' : ' ▼') : '');
+  }
+  function render() { renderSelects(); renderTree(); renderSortBtns(); renderList(); }
+
+  $('selCat').onchange = function () { S.cat = this.value; S.sub = ''; render(); };
+  $('selSub').onchange = function () { S.sub = this.value; render(); };
+  $('q').oninput = function () { S.q = this.value; renderList(); };
+  $('btnClear').onclick = function () { S.cat = ''; S.sub = ''; S.q = ''; $('q').value = ''; render(); };
+  $('sDef').onclick = function () { S.sort = 'def'; S.dir = 1; renderSortBtns(); renderList(); };
+  $('sName').onclick = function () { if (S.sort === 'name') S.dir = -S.dir; else { S.sort = 'name'; S.dir = 1; } renderSortBtns(); renderList(); };
+  $('sExt').onclick = function () { if (S.sort === 'ext') S.dir = -S.dir; else { S.sort = 'ext'; S.dir = 1; } renderSortBtns(); renderList(); };
+  $('btnPrint').onclick = function () { window.print(); };
+  $('copy').textContent = 'ⓒ' + new Date().getFullYear() + '. YOON HYUNCHUL,  ALL RIGHT RESERVED.';
+
+  function load(j) {
+    D.settings = j.settings || {};
+    D.categories = (j.categories || []).map(function (c) {
+      return { id: c.id, name: String(c.name || ''), subs: (c.subs || []).map(function (s) { return { id: s.id, name: String(s.name || '') }; }) };
+    });
+    D.items = (j.items || []).map(function (it) {
+      return { id: it.id, cat: it.cat || '', sub: it.sub || '', title: String(it.title || ''), url: String(it.url || ''), tags: Array.isArray(it.tags) ? it.tags.map(String) : [] };
+    });
+    applySettings(); render();
+  }
+  var API = 'https://api.github.com/repos/yangji-madang/portal/contents/file.json?ref=main';
+  function getJson(u, h) {
+    return fetch(u, { headers: h || {}, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  getJson(API, { 'Accept': 'application/vnd.github.raw+json' })
+    .catch(function () { return getJson('file.json?t=' + Date.now()); })
+    .then(load)
+    .catch(function () { $('list').innerHTML = ''; $('list').appendChild(el('div', 'empty', 'file.json을 불러오지 못했습니다.')); });
+})();
+</script>
+<script src="pagetitle.js" data-repo="yangji-madang/portal"></script>
+</body>
+</html>
