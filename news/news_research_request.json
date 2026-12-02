@@ -1,7 +1,9 @@
 {
   "requestedAt": "2026-12-02T04:46:32.391Z",
   "slot": "09:00",
-  "targetFile": "news/news_261202.html",
+  "targetFile": "news/news_261203.html",
   "config": "news/news_config.json",
-  "status": "pending"
+  "status": "done",
+  "processedAt": "2026-12-03T07:40:00+09:00",
+  "note": "12.02 09:00 슬롯 재검색 요청분: 전일(12.02) 파일은 이미 갱신되어 있어 별도 재작성 없이 처리 종결. 12.03 1차 수집(전일 09:00 이후 기사 28건)에 반영."
 }
