@@ -194,6 +194,12 @@
               "name": "Footer 담당자 관리",
               "url": "https://yangji-madang.github.io/SLGFC/contacts_admin.html",
               "type": "admin"
+            },
+            {
+              "id": "x4pvhc93",
+              "name": "파일 찾기",
+              "url": "https://yangji-madang.github.io/portal/file.html",
+              "type": "view"
             }
           ]
         },
