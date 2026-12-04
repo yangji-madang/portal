@@ -236,6 +236,10 @@
           ]
         },
         {
+          "divider": true,
+          "links": []
+        },
+        {
           "links": [
             {
               "id": "x135k84e",
@@ -341,6 +345,26 @@
               "id": "x4w1kvx2",
               "name": "고용유지지원금 관리",
               "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph_admin.html",
+              "type": "admin"
+            }
+          ]
+        },
+        {
+          "divider": true,
+          "links": []
+        },
+        {
+          "links": [
+            {
+              "id": "x0in47k9",
+              "name": "2027 예산안비교",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare.html",
+              "type": "view"
+            },
+            {
+              "id": "x0uz9kjg",
+              "name": "2027 예산안비교",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare_admin.html",
               "type": "admin"
             }
           ]
