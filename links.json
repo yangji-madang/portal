@@ -271,6 +271,26 @@
         {
           "links": [
             {
+              "id": "xowj8utv",
+              "name": "인증제도",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper.html#info",
+              "type": "view"
+            },
+            {
+              "id": "xjjaq9db",
+              "name": "인증제도 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper_admin.html",
+              "type": "admin"
+            }
+          ]
+        },
+        {
+          "divider": true,
+          "links": []
+        },
+        {
+          "links": [
+            {
               "id": "x61zxw3m",
               "name": "정부지원정책 관리",
               "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_admin.html",
@@ -549,9 +569,6 @@
               "type": "admin"
             }
           ]
-        },
-        {
-          "links": []
         }
       ]
     },
