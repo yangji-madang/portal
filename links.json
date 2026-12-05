@@ -207,6 +207,18 @@
         {
           "links": [
             {
+              "id": "xu7cb4gu",
+              "name": "컨설팅 테마",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/consult_theme.html",
+              "type": "view"
+            },
+            {
+              "id": "xcd77b9c",
+              "name": "컨설팅 테마",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/consult_theme_admin.html",
+              "type": "admin"
+            },
+            {
               "id": "xw1fyn7n",
               "name": "정관컨설팅 관리",
               "url": "https://yangji-madang.github.io/SLGFC/consult/aol_admin.html",
