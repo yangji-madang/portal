@@ -175,6 +175,12 @@
         {
           "links": [
             {
+              "id": "xl1912j4",
+              "name": "고객관리",
+              "url": "https://yangji-madang.github.io/SLGFC/crm/crm.html",
+              "type": "view"
+            },
+            {
               "id": "l2",
               "name": "KMS관리",
               "url": "https://yangji-madang.github.io/SLGFC/kms_admin.html",
@@ -197,6 +203,12 @@
               "name": "파일 찾기",
               "url": "https://yangji-madang.github.io/portal/file.html",
               "type": "view"
+            },
+            {
+              "id": "xsf8l7e9",
+              "name": "고객관리 관리",
+              "url": "https://yangji-madang.github.io/SLGFC/crm/crm_admim.html",
+              "type": "admin"
             }
           ]
         },
@@ -241,6 +253,18 @@
               "name": "정관컨설팅 info",
               "url": "https://yangji-madang.github.io/SLGFC/consult/aol_info.html",
               "type": "view"
+            },
+            {
+              "id": "xjea1n6o",
+              "name": "정책자금",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/policyfund_whitepaper.html#info",
+              "type": "view"
+            },
+            {
+              "id": "x2ucs9c1",
+              "name": "정책자금 관ㄹ",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/policyfund_whitepaper_admin.html",
+              "type": "admin"
             }
           ]
         },
