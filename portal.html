@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="copyright-year" content="2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADMIN PORTAL</title>
 <style>
@@ -26,6 +27,11 @@
   .empty { color:var(--sub); font-size:11.2px; }
 </style>
 <style id="mobile-fill">/* 폰 화면: 좌우 여백 최소화(가변 폭) */@media (max-width:600px){.wrap{padding-left:6px !important;padding-right:6px !important;}}</style>
+<style id="cp-foot">/* 카피라이트 바닥글 : 본문이 짧아도 화면 맨 아래 우측에 고정 */
+body{margin:0}
+.wrap{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.wrap>[data-copyright]{margin-top:auto;text-align:right;font-size:10.5px;color:#555;padding-top:10px;white-space:pre}
+@media print{.wrap{min-height:0}.wrap>[data-copyright]{margin-top:12px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -34,6 +40,7 @@
     <a class="manage" href="portal_admin.html">관리</a>
   </header>
   <main id="root"><p class="empty">불러오는 중...</p></main>
+  <div class="copy" data-copyright></div>
 </div>
 <script>
 (function () {
@@ -242,5 +249,6 @@
 })();
 </script>
 <script src="pagetitle.js" data-repo="yangji-madang/portal"></script>
+<script src="copyright.js"></script>
 </body>
 </html>

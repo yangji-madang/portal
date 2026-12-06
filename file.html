@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="copyright-year" content="2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>파일 공유</title>
 <style>
@@ -71,6 +72,11 @@
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
+<style id="cp-foot">/* 카피라이트 바닥글 : 본문이 짧아도 화면 맨 아래 우측에 고정 */
+body{margin:0}
+.wrap{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.wrap>[data-copyright]{margin-top:auto}
+@media print{.wrap{min-height:0}.wrap>[data-copyright]{margin-top:12px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -97,7 +103,7 @@
     <nav class="tree" id="tree" aria-label="폴더"></nav>
     <main class="listbox" id="list"><div class="empty">불러오는 중...</div></main>
   </div>
-  <div class="copy" id="copy"></div>
+  <div class="copy" id="copy" data-copyright></div>
 </div>
 <script>
 (function () {
@@ -270,7 +276,6 @@
   $('sName').onclick = function () { if (S.sort === 'name') S.dir = -S.dir; else { S.sort = 'name'; S.dir = 1; } renderSortBtns(); renderList(); };
   $('sExt').onclick = function () { if (S.sort === 'ext') S.dir = -S.dir; else { S.sort = 'ext'; S.dir = 1; } renderSortBtns(); renderList(); };
   $('btnPrint').onclick = function () { window.print(); };
-  $('copy').textContent = 'ⓒ' + new Date().getFullYear() + '. YOON HYUNCHUL,  ALL RIGHT RESERVED.';
 
   function load(j) {
     D.settings = j.settings || {};
@@ -293,5 +298,6 @@
 })();
 </script>
 <script src="pagetitle.js" data-repo="yangji-madang/portal"></script>
+<script src="copyright.js"></script>
 </body>
 </html>

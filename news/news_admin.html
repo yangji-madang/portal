@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="copyright-year" content="2026">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>윤대감 세상 훑어보기 · 페이지 관리</title>
 <style>
@@ -44,6 +45,11 @@ td.c{text-align:center;white-space:nowrap}
 .cp{text-align:right;margin:14px 0 4px;font-size:12px;color:#333}
 @media print{.tabs,.savebar,button,.status{display:none!important}.panel{display:block!important;border:0;page-break-inside:avoid}body{background:#fff;font-size:11px}}
 </style>
+<style id="cp-foot">/* 카피라이트 바닥글 : 본문이 짧아도 화면 맨 아래 우측에 고정 */
+body{margin:0}
+.wrap{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.wrap>[data-copyright]{margin-top:auto}
+@media print{.wrap{min-height:0}.wrap>[data-copyright]{margin-top:12px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -140,7 +146,7 @@ td.c{text-align:center;white-space:nowrap}
   <div class="hint">설정과 토큰은 이 브라우저(localStorage)에만 저장됩니다. 토큰(contents 쓰기 권한)이 없으면 ‘내려받기’로 받은 파일을 news 폴더에 직접 올려 주세요.</div>
 </div>
 
-<div class="cp" id="cp"></div>
+<div class="cp" id="cp" data-copyright></div>
 </div>
 
 <script>
@@ -323,10 +329,10 @@ async function viewLatest(){
  $("viewInfo").textContent="";status("최근 2주 내 검색결과 파일을 찾지 못했습니다.","err")}
 $("bView").onclick=viewLatest;
 rsShow();setInterval(rsShow,60000);
-$("cp").textContent="(C)"+new Date().getFullYear()+". YOON HYUNCHUL,  ALL RIGHT RESERVED.";
 show("p-title");load();
 })();
 </script>
 <script src="../pagetitle.js" data-repo="yangji-madang/portal" data-view="-"></script>
+<script src="../copyright.js"></script>
 </body>
 </html>

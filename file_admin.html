@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="copyright-year" content="2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>파일 공유 관리</title>
 <style>
@@ -56,6 +57,11 @@
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
+<style id="cp-foot">/* 카피라이트 바닥글 : 본문이 짧아도 화면 맨 아래 우측에 고정 */
+body{margin:0}
+.wrap{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.wrap>[data-copyright]{margin-top:auto}
+@media print{.wrap{min-height:0}.wrap>[data-copyright]{margin-top:12px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -140,7 +146,7 @@
       <p class="hint">설정과 토큰은 이 브라우저(localStorage)에만 저장됩니다. ADMIN PORTAL 관리에서 입력한 토큰이 있으면 자동으로 함께 사용합니다. 저장 시 401 오류가 나면 새 토큰(Contents: Read and write)을 입력하세요. 토큰이 없으면 file.json을 내려받아 저장소에 직접 올리면 됩니다.</p>
     </div>
   </details>
-  <div class="copy" id="copy"></div>
+  <div class="copy" id="copy" data-copyright></div>
 </div>
 <script>
 (function () {
@@ -444,7 +450,6 @@
     } catch (e) { setStatus(e.message, 'err'); }
   };
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-  $('copy').textContent = 'ⓒ' + new Date().getFullYear() + '. YOON HYUNCHUL,  ALL RIGHT RESERVED.';
 
   function normalize(j) {
     var d = { settings: Object.assign({}, DEF_SET, j.settings || {}), categories: [], items: [] };
@@ -471,5 +476,6 @@
 })();
 </script>
 <script src="pagetitle.js" data-repo="yangji-madang/portal"></script>
+<script src="copyright.js"></script>
 </body>
 </html>

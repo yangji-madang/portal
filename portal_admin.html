@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="copyright-year" content="2026">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADMIN PORTAL 관리</title>
 <style>
@@ -58,6 +59,11 @@
   .hint { font-size:9.6px; color:var(--sub); margin-top:6px; }
   @media (max-width:600px) { .row { flex-wrap:wrap; } .row .nm { flex:1 1 100%; } }
 </style>
+<style id="cp-foot">/* 카피라이트 바닥글 : 본문이 짧아도 화면 맨 아래 우측에 고정 */
+body{margin:0}
+.wrap{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.wrap>[data-copyright]{margin-top:auto;text-align:right;font-size:10.5px;color:#555;padding-top:10px;white-space:pre}
+@media print{.wrap{min-height:0}.wrap>[data-copyright]{margin-top:12px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -88,6 +94,7 @@
     </div>
     <p class="hint">설정과 토큰은 이 브라우저(localStorage)에만 저장됩니다. 토큰은 만료일이 지나면 쓸 수 없으니, 저장 시 401 오류가 나면 GitHub에서 새 토큰(Contents: Read and write)을 발급해 다시 입력하세요. 토큰이 없으면 저장 버튼 대신 links.json을 내려받아 저장소에 직접 올리면 됩니다.</p>
   </details>
+  <div class="copy" data-copyright></div>
 </div>
 <script>
 (function () {
@@ -574,5 +581,6 @@
 })();
 </script>
 <script src="pagetitle.js" data-repo="yangji-madang/portal"></script>
+<script src="copyright.js"></script>
 </body>
 </html>
