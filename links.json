@@ -165,6 +165,28 @@
               "type": "view"
             }
           ]
+        },
+        {
+          "links": [
+            {
+              "id": "xycxau7o",
+              "name": "2026 송년회 참가신청",
+              "url": "https://yangji-madang.github.io/nsgc/2026_end.html",
+              "type": "view"
+            },
+            {
+              "id": "xxmloc1o",
+              "name": "2026 송년회 신청현황",
+              "url": "https://yangji-madang.github.io/nsgc/2026_end_status.html",
+              "type": "view"
+            },
+            {
+              "id": "x0pj8s8n",
+              "name": "2026 송년회 관리",
+              "url": "https://yangji-madang.github.io/nsgc/2026_end_admin.html",
+              "type": "view"
+            }
+          ]
         }
       ]
     },
