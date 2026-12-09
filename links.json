@@ -387,7 +387,7 @@
             {
               "id": "xxpgypss",
               "name": "고용지원제도 상세 관리",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_admin.html",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_admin.html",
               "type": "admin"
             },
             {
@@ -399,7 +399,7 @@
             {
               "id": "xmqh5jai",
               "name": "고용지원제도 요약 관리",
-              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_admin.html",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph_admin.html",
               "type": "admin"
             }
           ]
