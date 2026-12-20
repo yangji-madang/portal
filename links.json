@@ -523,6 +523,26 @@
         {
           "links": [
             {
+              "id": "xtltulxz",
+              "name": "가업상속",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/biz_succession.html",
+              "type": "view"
+            },
+            {
+              "id": "xirq87kh",
+              "name": "가업상속",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/biz_succession_admin.html",
+              "type": "admin"
+            }
+          ]
+        },
+        {
+          "divider": true,
+          "links": []
+        },
+        {
+          "links": [
+            {
               "id": "x0q3yt2r",
               "name": "가입나이관리",
               "url": "https://yangji-madang.github.io/SLGFC/Prod/Prod_Age_admin.html",
