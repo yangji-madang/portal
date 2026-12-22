@@ -241,6 +241,18 @@
         {
           "links": [
             {
+              "id": "xstoz8q4",
+              "name": "CEO CHECKLIST",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/ceo_checklist.html",
+              "type": "view"
+            },
+            {
+              "id": "x9mtkzkj",
+              "name": "CEO CHECKLIST",
+              "url": "https://yangji-madang.github.io/SLGFC/consult/ceo_checklist_admin.html",
+              "type": "admin"
+            },
+            {
               "id": "xu7cb4gu",
               "name": "컨설팅 테마",
               "url": "https://yangji-madang.github.io/SLGFC/consult/consult_theme.html",
