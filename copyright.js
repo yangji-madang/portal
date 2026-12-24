@@ -6,6 +6,8 @@
    - 문구를 불러오지 못하면 기본 문구(아래 DEF)를 그대로 표시합니다. */
 (function () {
   var SRC = 'https://yangji-madang.github.io/SLGFC/contacts.json';
+  /* 저작권 안내문(copyright 바로 위) 연동 */
+  if (!window.__slgNotice) { var cs = document.currentScript, nt = document.createElement('script'); nt.src = (cs ? cs.src.replace(/[^\/]*(\?.*)?$/, '') : '') + 'notice.js'; document.head.appendChild(nt); }
   var DEF = 'ⓒ{YEAR}. YOON HYUNCHUL,  ALL RIGHTS RESERVED.';
   function year() {
     var m = document.querySelector('meta[name="copyright-year"]'), v = m ? String(m.getAttribute('content') || '').trim() : '';
