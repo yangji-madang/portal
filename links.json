@@ -577,6 +577,18 @@
               "name": "환급률 비교",
               "url": "https://yangji-madang.github.io/SLGFC/Prod/refund.html",
               "type": "view"
+            },
+            {
+              "id": "xzj113w3",
+              "name": "주요질병및건강통계",
+              "url": "https://yangji-madang.github.io/SLGFC/rider.html",
+              "type": "view"
+            },
+            {
+              "id": "xn855dd3",
+              "name": "주요질병및건강통계",
+              "url": "https://yangji-madang.github.io/SLGFC/rider_admin.html",
+              "type": "admin"
             }
           ]
         },
