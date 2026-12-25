@@ -44,7 +44,24 @@
     {
       "id": "xlcx1vft",
       "name": "상품",
-      "subs": []
+      "subs": [
+        {
+          "id": "xemzc4xq",
+          "name": "종신"
+        },
+        {
+          "id": "xxjl3gu1",
+          "name": "건강"
+        },
+        {
+          "id": "xi4svdyr",
+          "name": "단체보험"
+        },
+        {
+          "id": "x1pj5p5i",
+          "name": "법인명의 프로세스 등"
+        }
+      ]
     }
   ],
   "items": [
