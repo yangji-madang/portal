@@ -36,6 +36,10 @@
           "name": "정책자금"
         },
         {
+          "id": "x9f7u4k0",
+          "name": "가업승계"
+        },
+        {
           "id": "xzoqi1gc",
           "name": "교육"
         }
@@ -127,6 +131,16 @@
         "보험",
         "세금",
         "택슈어런스"
+      ]
+    },
+    {
+      "id": "xortgr46",
+      "cat": "x90c68ra",
+      "sub": "x7rtjudl",
+      "title": "2027년 정책자금 융자공고",
+      "url": "https://naver.me/FmGocPMf",
+      "tags": [
+        "정책자금"
       ]
     }
   ]
