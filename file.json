@@ -50,6 +50,10 @@
       "name": "상품",
       "subs": [
         {
+          "id": "x26yhkg8",
+          "name": "계약"
+        },
+        {
           "id": "xemzc4xq",
           "name": "종신"
         },
