@@ -7,7 +7,7 @@
 <title>파일 공유</title>
 <style>
   :root { --bg:#f4f6fa; --card:#ffffff; --ink:#1f2937; --sub:#5b6472; --line:#d9dee7; --accent:#1d4ed8; --accent-bg:#e8f0ff; --grp:#e9eef8;
-          --ff:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; --fs:13px; --fc:#1f2937; --fw:700; --fd:none; }
+          --ff:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; --fs:13px; --fc:#1f2937; --fw:400; --fd:none; }
   * { box-sizing:border-box; }
   html, body { min-height:100%; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo","Pretendard",sans-serif; font-size:12.5px; line-height:1.4; }
@@ -36,7 +36,7 @@
   .tn .n { color:var(--sub); font-size:10.5px; flex:none; }
   .tn.sub { margin-left:14px; font-size:11.5px; }
   .listbox { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .grp { background:var(--grp); font-weight:700; font-size:11px; line-height:1.15; padding:1px 8px; color:#1e3a8a; border-bottom:1px solid var(--line); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .grp { background:#1e3a8a; color:#fff; font-weight:700; font-size:var(--fs); line-height:1.15; padding:1px 8px; border-bottom:1px solid #16306f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .colhead, .row { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:0 10px; padding:1px 8px; white-space:nowrap; line-height:1.15; }
   .colhead { background:#dfe6f3; font-weight:700; font-size:11px; color:#1e3a8a; border-bottom:1px solid var(--line); }
   .row { align-items:center; border-bottom:1px solid #edf0f5; }
@@ -154,7 +154,7 @@ body{margin:0}
     r.setProperty('--ff', FONTS[s.font] || FONTS['맑은 고딕']);
     r.setProperty('--fs', (Number(s.size) > 0 ? Number(s.size) : 13) + 'px');
     r.setProperty('--fc', /^#[0-9a-fA-F]{6}$/.test(s.color || '') ? s.color : '#1f2937');
-    r.setProperty('--fw', s.bold === false ? '400' : '700');
+    r.setProperty('--fw', s.bold === true ? '700' : '400');
     r.setProperty('--fd', s.underline ? 'underline' : 'none');
   }
 

@@ -3,7 +3,7 @@
     "font": "맑은 고딕",
     "size": 13,
     "color": "#1f2937",
-    "bold": true,
+    "bold": false,
     "underline": false
   },
   "categories": [

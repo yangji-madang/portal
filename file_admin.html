@@ -162,7 +162,7 @@ body{margin:0}
     '굴림': 'Gulim,"Apple SD Gothic Neo",sans-serif', '바탕': 'Batang,"Apple Myungjo",serif', '궁서': 'Gungsuh,serif',
     '나눔고딕': '"Nanum Gothic","Malgun Gothic",sans-serif', 'Arial': 'Arial,"Malgun Gothic",sans-serif'
   };
-  var DEF_SET = { font:'맑은 고딕', size:13, color:'#1f2937', bold:true, underline:false };
+  var DEF_SET = { font:'맑은 고딕', size:13, color:'#1f2937', bold:false, underline:false };
   var data = { settings: Object.assign({}, DEF_SET), categories: [], items: [] };
   var dirty = false;
   var $ = function (id) { return document.getElementById(id); };
@@ -213,14 +213,14 @@ body{margin:0}
     var s = data.settings, f = $('fFont');
     f.innerHTML = '';
     FONT_NAMES.forEach(function (n) { f.appendChild(opt(n, n, s.font === n)); });
-    $('fSize').value = s.size; $('fColor').value = s.color; $('fBold').checked = s.bold !== false; $('fUl').checked = !!s.underline;
+    $('fSize').value = s.size; $('fColor').value = s.color; $('fBold').checked = !!s.bold; $('fUl').checked = !!s.underline;
     previewFont();
   }
   function previewFont() {
     var s = data.settings, p = $('fPrev');
     p.style.fontFamily = FONT_CSS[s.font] || FONT_CSS['맑은 고딕'];
     p.style.fontSize = s.size + 'px'; p.style.color = s.color;
-    p.style.fontWeight = s.bold === false ? '400' : '700';
+    p.style.fontWeight = s.bold ? '700' : '400';
     p.style.textDecoration = s.underline ? 'underline' : 'none';
   }
   function fontChanged() {
@@ -408,7 +408,7 @@ body{margin:0}
   function cleaned() {
     var s = data.settings;
     return {
-      settings: { font: s.font, size: s.size, color: s.color, bold: s.bold !== false, underline: !!s.underline },
+      settings: { font: s.font, size: s.size, color: s.color, bold: !!s.bold, underline: !!s.underline },
       categories: data.categories.map(function (c) {
         return { id: c.id, name: c.name.trim(), subs: c.subs.map(function (x) { return { id: x.id, name: x.name.trim() }; }) };
       }),
