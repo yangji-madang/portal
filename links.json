@@ -581,13 +581,13 @@
             {
               "id": "xzj113w3",
               "name": "주요질병및건강통계",
-              "url": "https://yangji-madang.github.io/SLGFC/Prod/rider.html#1",
+              "url": "https://yangji-madang.github.io/SLGFC/Prod/healthinfo.html",
               "type": "view"
             },
             {
               "id": "xn855dd3",
               "name": "주요질병및건강통계",
-              "url": "https://yangji-madang.github.io/SLGFC/rider_admin.html",
+              "url": "https://yangji-madang.github.io/SLGFC/Prod/healthinfo_admin.html",
               "type": "admin"
             }
           ]
