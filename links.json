@@ -222,15 +222,27 @@
             },
             {
               "id": "x4pvhc93",
-              "name": "파일 찾기",
+              "name": "파일 관리자",
               "url": "https://yangji-madang.github.io/portal/file.html",
               "type": "view"
             },
             {
+              "id": "xq399ass",
+              "name": "파일 관리자",
+              "url": "https://yangji-madang.github.io/portal/file_admin.html",
+              "type": "admin"
+            },
+            {
               "id": "xsf8l7e9",
-              "name": "고객관리 관리",
+              "name": "고객관리",
               "url": "https://yangji-madang.github.io/SLGFC/crm/crm_admim.html",
               "type": "admin"
+            },
+            {
+              "id": "xi2c4kbf",
+              "name": "고객관리",
+              "url": "https://yangji-madang.github.io/SLGFC/crm/crm.html",
+              "type": "view"
             }
           ]
         },
