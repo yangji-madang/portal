@@ -49,6 +49,12 @@
   .tag:hover { text-decoration:underline; }
   .empty { color:var(--sub); padding:12px; text-align:center; }
   .copy { text-align:right; font-size:10.5px; color:var(--sub); margin-top:auto; padding-top:10px; white-space:pre; }
+  .listbox { position:relative; }
+  .listbox.drop { outline:3px dashed var(--accent); outline-offset:-3px; }
+  .dropmsg { display:none; position:absolute; inset:0; background:rgba(232,240,255,.93); color:#1e3a8a; font-weight:700; font-size:14px; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:3; pointer-events:none; }
+  .listbox.drop .dropmsg { display:flex; }
+  .nolink { color:#b45309; font-family:var(--ff); font-size:var(--fs); }
+  .toast { position:fixed; left:50%; bottom:44px; transform:translateX(-50%); background:#1f2937; color:#fff; padding:6px 12px; border-radius:8px; font-size:12px; z-index:20; max-width:92%; display:none; text-align:center; }
   .printinfo { display:none; font-size:11px; margin-bottom:4px; }
   @media (max-width:700px) {
     .wrap { padding-left:4px; padding-right:4px; }
@@ -59,7 +65,7 @@
   @media print {
     body { background:#fff; font-size:11px; }
     .wrap { max-width:none; padding:0; }
-    .tools, .tree, .manage { display:none !important; }
+    .tools, .tree, .manage, .toast, .dropmsg { display:none !important; }
     .printinfo { display:block; }
     .main { display:block; }
     .listbox { border:0; }
@@ -97,8 +103,9 @@ body{margin:0}
   <div class="printinfo" id="printinfo"></div>
   <div class="main">
     <nav class="tree" id="tree" aria-label="폴더"></nav>
-    <main class="listbox" id="list"><div class="empty">불러오는 중...</div></main>
+    <div class="listbox" id="lbox"><div class="dropmsg" id="dropmsg"></div><main id="list"><div class="empty">불러오는 중...</div></main></div>
   </div>
+  <div class="toast" id="toast"></div>
   <div class="copy" id="copy" data-copyright></div>
 </div>
 <script>
@@ -187,8 +194,9 @@ body{margin:0}
 
   function rowEl(it) {
     var r = el('div', 'row');
-    var t = el('div', 'ttl'), a = el('a', null, it.title);
-    a.href = safeUrl(it.url); a.target = '_blank'; a.rel = 'noopener'; a.title = it.title;
+    var t = el('div', 'ttl'), ok = safeUrl(it.url) !== '#', a = el(ok ? 'a' : 'span', ok ? null : 'nolink', it.title);
+    if (ok) { a.href = safeUrl(it.url); a.target = '_blank'; a.rel = 'noopener'; }
+    a.title = ok ? it.title : it.title + ' (링크 미지정 — 관리 화면에서 입력)';
     t.appendChild(a); r.appendChild(t);
     var g = el('div', 'tags');
     (it.tags || []).forEach(function (tag) {
@@ -269,6 +277,96 @@ body{margin:0}
   $('sName').onclick = function () { if (S.sort === 'name') S.dir = -S.dir; else { S.sort = 'name'; S.dir = 1; } renderSortBtns(); renderList(); };
   $('sExt').onclick = function () { if (S.sort === 'ext') S.dir = -S.dir; else { S.sort = 'ext'; S.dir = 1; } renderSortBtns(); renderList(); };
   $('btnPrint').onclick = function () { window.print(); };
+
+  /* ---------- 파일 끌어놓기 등록 ---------- */
+  var CFG = { owner: 'yangji-madang', repo: 'portal', path: 'file.json', branch: 'main' };
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
+  function getToken() {
+    var t = lsGet('fileCfg').token || lsGet('portalCfg').token || '';
+    return String(t).replace(/^\s*(bearer|token)\s+/i, '').replace(/["'\s]/g, '');
+  }
+  function uid() { return 'x' + Math.random().toString(36).slice(2, 9); }
+  var toastT = null;
+  function toast(msg, ms) {
+    var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toastT); if (ms !== 0) toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 5000);
+  }
+  function hasFiles(e) { var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
+  function folderLabel() { var c = catOf(S.cat), s = subOf(c, S.sub); return c ? c.name + (s ? ' › ' + s.name : '') : ''; }
+  function fromB64(b) {
+    var bin = atob(b.replace(/\s/g, '')), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  }
+  function toB64(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  async function registerNames(names, cat, sub) {
+    var token = getToken();
+    if (!token) { toast('저장 토큰이 없어 등록하지 못했습니다. 관리 화면의 "⑤ 저장 설정"에 토큰을 입력해 주세요.', 8000); return; }
+    toast('등록 중...', 0);
+    var api = 'https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.path;
+    var headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+    try {
+      for (var attempt = 0; attempt < 2; attempt++) {
+        var g = await fetch(api + '?ref=' + CFG.branch + '&t=' + Date.now(), { headers: headers, cache: 'no-store' });
+        if (g.status === 401) throw new Error('토큰이 만료되었거나 잘못되었습니다 (401)');
+        if (!g.ok) throw new Error('불러오기 실패 (' + g.status + ')');
+        var info = await g.json(), json = JSON.parse(fromB64(info.content));
+        json.items = json.items || [];
+        var add = [], dup = 0;
+        names.forEach(function (n) {
+          var same = function (it) { return it.cat === cat && it.sub === sub && it.title === n; };
+          if (json.items.some(same) || add.some(same)) { dup++; return; }
+          add.push({ id: uid(), cat: cat, sub: sub, title: n, url: '', tags: [] });
+        });
+        if (!add.length) { toast('이미 같은 이름으로 등록된 파일입니다. (' + dup + '건 제외)'); return; }
+        json.items = json.items.concat(add);
+        var p = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+          body: JSON.stringify({ message: 'Add files by drop', content: toB64(JSON.stringify(json, null, 2) + '\n'), branch: CFG.branch, sha: info.sha }) });
+        if (p.ok) {
+          add.forEach(function (it) { D.items.push(it); });
+          render();
+          toast(add.length + '건 등록됨' + (dup ? ' (중복 ' + dup + '건 제외)' : '') + '. 링크·해시태그는 관리 화면에서 지정해 주세요.', 8000);
+          return;
+        }
+        if (attempt === 0 && (p.status === 409 || p.status === 422)) continue;
+        throw new Error('저장 실패 (' + p.status + ')');
+      }
+    } catch (e) { toast('등록 실패: ' + e.message, 8000); }
+  }
+  var depth = 0, lb = $('lbox');
+  function dropOff() { depth = 0; lb.classList.remove('drop'); }
+  var main = document.querySelector('.main');
+  main.addEventListener('dragenter', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); depth++;
+    $('dropmsg').textContent = S.cat ? '"' + folderLabel() + '" 폴더로 등록하려면 여기에 놓으세요' : '먼저 왼쪽에서 대분류(폴더)를 선택해 주세요';
+    lb.classList.add('drop');
+  });
+  main.addEventListener('dragover', function (e) { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+  main.addEventListener('dragleave', function (e) { if (hasFiles(e) && --depth <= 0) dropOff(); });
+  main.addEventListener('drop', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dropOff();
+    var dt = e.dataTransfer, names = [], skipped = 0, i;
+    if (dt.items && dt.items.length && dt.items[0].webkitGetAsEntry) {
+      for (i = 0; i < dt.items.length; i++) {
+        if (dt.items[i].kind !== 'file') continue;
+        var en = dt.items[i].webkitGetAsEntry(), f = dt.items[i].getAsFile();
+        if (en && en.isDirectory) { skipped++; continue; }
+        if (f) names.push(f.name);
+      }
+    } else { for (i = 0; i < dt.files.length; i++) names.push(dt.files[i].name); }
+    if (!S.cat) { toast('대분류(폴더)를 먼저 선택한 뒤 놓아 주세요.'); return; }
+    if (!names.length) { toast('등록할 파일이 없습니다. (폴더는 제외됩니다)'); return; }
+    registerNames(names, S.cat, S.sub);
+  });
+  /* 목록 밖에 놓아 브라우저가 파일을 열어 버리는 것을 막음 */
+  window.addEventListener('dragover', function (e) { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('drop', function (e) { if (hasFiles(e)) e.preventDefault(); });
 
   function load(j) {
     D.settings = j.settings || {};

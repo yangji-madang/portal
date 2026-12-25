@@ -43,6 +43,9 @@
   .irow select { flex:1 1 100px; max-width:150px; }
   .irow .t { flex:2 1 160px; } .irow .u { flex:3 1 200px; } .irow .g { flex:1 1 120px; }
   .mv { display:flex; gap:2px; flex:none; }
+  .dz { border:2px dashed var(--line); border-radius:8px; padding:6px; text-align:center; color:var(--sub); margin-top:6px; }
+  .dz.on { border-color:var(--accent); background:#eef3ff; color:var(--accent); font-weight:700; }
+  .irow .u.need { border-color:#e0a050; background:#fff8ee; }
   .hint { font-size:10.5px; color:var(--sub); margin:4px 0 0; }
   .lf { display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-bottom:4px; }
   .lf input { flex:1 1 140px; }
@@ -86,6 +89,7 @@ body{margin:0}
         <button id="aBtn" class="primary" type="button">+ 등록</button>
       </div>
       <p class="hint">확장자는 제목 끝의 .pdf, .xlsx 등에서 자동으로 읽어 정렬·표시합니다. 해시태그는 공백이나 쉼표로 구분하며 #은 생략해도 됩니다.</p>
+      <div class="dz" id="dz">파일 여러 개를 여기에 끌어 놓으면 위에서 선택한 분류로 바로 등록됩니다 (링크·해시태그는 등록 후 아래 목록에서 입력)</div>
       <details style="margin-top:6px">
         <summary>여러 건 한꺼번에 등록</summary>
         <textarea id="bulk" placeholder="한 줄에 한 건: 제목 | 링크 | #해시태그 #해시태그&#10;예) 2026 세제개편안.pdf | https://naver.me/xxxx | #세제 #개편"></textarea>
@@ -101,6 +105,7 @@ body{margin:0}
         <select id="fCat" title="대분류"></select>
         <select id="fSub" title="중분류"></select>
         <input id="fQ" type="search" placeholder="제목·해시태그로 찾기" autocomplete="off">
+        <label><input id="fNo" type="checkbox" style="flex:none"> 링크 없는 것만</label>
       </div>
       <div id="items"></div>
     </div>
@@ -309,6 +314,7 @@ body{margin:0}
     return data.items.filter(function (it) {
       if (fc && it.cat !== fc) return false;
       if (fs && it.sub !== fs) return false;
+      if ($('fNo').checked && urlOk(it.url)) return false;
       if (!q) return true;
       return it.title.toLowerCase().indexOf(q) >= 0 || it.tags.some(function (t) { return t.toLowerCase().indexOf(q.replace(/^#/, '')) >= 0; });
     });
@@ -335,8 +341,8 @@ body{margin:0}
       ss.onchange = function () { it.sub = ss.value; markDirty(); renderItems(); };
       var t = el('input', { className: 't', value: it.title, placeholder: '제목' });
       t.oninput = function () { it.title = t.value; markDirty(); };
-      var u = el('input', { className: 'u', value: it.url, placeholder: 'https://' });
-      u.oninput = function () { it.url = u.value; markDirty(); };
+      var u = el('input', { className: 'u' + (urlOk(it.url) ? '' : ' need'), value: it.url, placeholder: '링크 입력 필요 https://' });
+      u.oninput = function () { it.url = u.value; u.classList.toggle('need', !urlOk(u.value)); markDirty(); };
       var g = el('input', { className: 'g', value: tagsStr(it.tags), placeholder: '#해시태그' });
       g.oninput = function () { it.tags = parseTags(g.value); markDirty(); };
       g.onchange = function () { g.value = tagsStr(it.tags); };
@@ -351,8 +357,39 @@ body{margin:0}
   $('fCat').onchange = function () { fillSub($('fSub'), this.value, '', '중분류 전체'); renderItems(); };
   $('fSub').onchange = renderItems;
   $('fQ').oninput = renderItems;
+  $('fNo').onchange = renderItems;
 
   function renderAll() { renderCats(); refreshSelects(); renderItems(); renderFont(); }
+
+  /* ---------- 파일 끌어놓기 등록 ---------- */
+  function hasFiles(e) { var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
+  var dz = $('dz'), dzDepth = 0;
+  dz.addEventListener('dragenter', function (e) { if (hasFiles(e)) { e.preventDefault(); dzDepth++; dz.classList.add('on'); } });
+  dz.addEventListener('dragover', function (e) { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+  dz.addEventListener('dragleave', function () { if (--dzDepth <= 0) { dzDepth = 0; dz.classList.remove('on'); } });
+  dz.addEventListener('drop', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dzDepth = 0; dz.classList.remove('on');
+    var dt = e.dataTransfer, names = [], i;
+    if (dt.items && dt.items.length && dt.items[0].webkitGetAsEntry) {
+      for (i = 0; i < dt.items.length; i++) {
+        if (dt.items[i].kind !== 'file') continue;
+        var en = dt.items[i].webkitGetAsEntry(), f = dt.items[i].getAsFile();
+        if (en && en.isDirectory) continue;
+        if (f) names.push(f.name);
+      }
+    } else { for (i = 0; i < dt.files.length; i++) names.push(dt.files[i].name); }
+    var cat = $('aCat').value, sub = $('aSub').value, add = 0, dup = 0;
+    names.forEach(function (n) {
+      if (data.items.some(function (it) { return it.cat === cat && it.sub === sub && it.title === n; })) { dup++; return; }
+      data.items.push({ id: uid(), cat: cat, sub: sub, title: n, url: '', tags: [] }); add++;
+    });
+    if (!add) { setStatus(names.length ? '이미 같은 이름으로 등록된 파일입니다. (' + dup + '건 제외)' : '등록할 파일이 없습니다. (폴더는 제외됩니다)', 'err'); return; }
+    markDirty(add + '건 등록됨' + (dup ? ' (중복 ' + dup + '건 제외)' : '') + '. 아래 목록에서 링크·해시태그를 입력한 뒤 [저장]을 눌러 주세요.');
+    $('fNo').checked = true; renderItems();
+  });
+  window.addEventListener('dragover', function (e) { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('drop', function (e) { if (hasFiles(e)) e.preventDefault(); });
 
   /* ---------- 저장 ---------- */
   function validate() {
@@ -364,7 +401,7 @@ body{margin:0}
     for (var j = 0; j < data.items.length; j++) {
       var it = data.items[j];
       if (!it.title.trim()) return '제목이 비어 있는 파일이 있습니다.';
-      if (!urlOk(it.url)) return '"' + it.title + '"의 링크는 http:// 또는 https://로 시작해야 합니다.';
+      if (it.url.trim() && !urlOk(it.url)) return '"' + it.title + '"의 링크는 http:// 또는 https://로 시작해야 합니다.';
     }
     return '';
   }
